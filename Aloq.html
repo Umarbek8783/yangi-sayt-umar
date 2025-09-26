@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Umar — Portfolio</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f4f4f4; color: #333; margin:0; }
+    h1, h2 { text-align: center; margin: 20px 0; }
+    p { line-height:1.6; }
+
+    /* Tugma */
+    .btn { 
+      display: inline-block;
+      background: #333; 
+      color: #fff; 
+      padding: 12px 25px; 
+      border-radius: 8px; 
+      text-decoration: none; 
+      font-weight: bold; 
+      transition: 0.3s;
+    }
+    .btn:hover { background: #555; }
+
+    /* Hero */
+    .hero { text-align:center; padding:50px 20px; background:#222; color:#fff; }
+    .hero h1 { font-size:40px; margin-bottom:10px; }
+    .hero p { font-size:20px; margin-bottom:20px; }
+    .hero img { width:200px; border-radius:50%; border:5px solid #fff; }
+
+    /* About */
+    #about { background:#fff; padding:50px 20px; max-width:900px; margin:40px auto; border-radius:12px; box-shadow:0 4px 10px rgba(0,0,0,0.2);}
+    #about h2 { margin-bottom:15px; }
+
+    /* Services */
+    #services { background:#eee; padding:50px 20px; }
+    .service-box { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:20px; max-width:900px; margin:auto; }
+    .card { background:#fff; padding:20px; border-radius:12px; box-shadow:0 4px 10px rgba(0,0,0,0.2); text-align:center; }
+    .card h3 { margin-bottom:10px; }
+
+    /* Gallery */
+    .gallery { max-width:800px; margin:50px auto; position:relative; overflow:hidden; border-radius:12px; box-shadow:0 4px 10px rgba(0,0,0,0.2);}
+    .gallery-track { display:flex; transition: transform 0.5s ease; }
+    .gallery-item { min-width:100%; }
+    .gallery-item img { width:100%; display:block; }
+    .gallery-controls { position:absolute; top:50%; width:100%; display:flex; justify-content:space-between; transform:translateY(-50%);}
+    .gallery-controls button { background: rgba(0,0,0,0.5); border:none; color:#fff; padding:10px; cursor:pointer; border-radius:50%; }
+    .dots { text-align:center; margin:15px 0; }
+    .dot { display:inline-block; width:12px; height:12px; margin:5px; border-radius:50%; background:#bbb; cursor:pointer; }
+    .dot.active { background:#333; }
+
+    /* Form */
+    #buyurtma { background:#fff; padding:40px 20px; margin:40px auto; max-width:600px; border-radius:12px; box-shadow:0 4px 10px rgba(0,0,0,0.2); }
+    form { display:flex; flex-direction:column; gap:15px; }
+    input,textarea { padding:12px; border:1px solid #ccc; border-radius:8px; font-size:16px; }
+    button { background:#333; color:#fff; padding:12px; border:none; border-radius:8px; cursor:pointer; font-size:16px; font-weight:bold; }
+    button:hover { background:#555; }
+
+    /* Aloqa */
+    #aloqa { background:#222; color:#fff; padding:50px 20px; text-align:center; }
+    #aloqa a { display:block; margin:10px 0; color:#fff; font-size:18px; text-decoration:none; }
+  </style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <div class="hero">
+    <img src="https://picsum.photos/id/1005/200" alt="avatar">
+    <h1>Umar Yoldoshov</h1>
+    <p>Web dasturchi | Telegram bot yaratuvchi | Freelancer</p>
+    <a href="#buyurtma" class="btn">Buyurtma berish</a>
+  </div>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <h2>Men haqimda</h2>
+    <p>Salom! Men Umar, web dasturchi va Telegram bot ishlab chiqish bilan shug‘ullanaman. 
+    HTML, CSS va JavaScript orqali chiroyli va samarali web-saytlar yarataman. 
+    Shuningdek, mijozlaringiz bilan tez va qulay aloqa o‘rnatish uchun maxsus botlar ishlab chiqaman.</p>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <h2>Xizmatlarim</h2>
+    <div class="service-box">
+      <div class="card">
+        <h3>🌐 Web-sayt yaratish</h3>
+        <p>Oddiy landing page yoki professional portfolio sayt.</p>
+      </div>
+      <div class="card">
+        <h3>🤖 Telegram bot</h3>
+        <p>Buyurtma olish, xabar yuborish va avtomatlashtirish uchun bot.</p>
+      </div>
+      <div class="card">
+        <h3>🎨 Dizayn</h3>
+        <p>Logotip, banner va boshqa grafika dizayn ishlari.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <div class="gallery">
+    <div class="gallery-track" id="galleryTrack"></div>
+    <div class="gallery-controls">
+      <button id="prev">❮</button>
+      <button id="next">❯</button>
+    </div>
+  </div>
+  <div class="dots" id="dots"></div>
+
+  <!-- FORM -->
+  <section id="buyurtma">
+    <h2>Buyurtma Berish</h2>
+    <form id="orderForm" onsubmit="sendForm(event)">
+      <input type="text" name="name" placeholder="Ismingiz" required>
+      <input type="tel" name="phone" placeholder="Telefon raqamingiz" required>
+      <textarea name="msg" placeholder="Izoh yoki talablaringiz..."></textarea>
+      <button type="submit">Yuborish</button>
+    </form>
+    <p id="status" style="text-align:center;margin-top:15px;color:green;font-weight:bold;"></p>
+  </section>
+
+  <!-- KONTAKT -->
+  <section id="aloqa">
+    <h2>Aloqa</h2>
+    <a href="tel:+99897125991">📞 Telefon: +998 97 125 99 91 </a>
+    <a href="https://t.me/Umarbek_59" target="_blank">💬 Telegram: @Umarbek_59</a>
+    <a href="mailto:umaryoldoshov000@gmail.com">📧 Email: umaryoldoshov000@gmail.com</a>
+  </section>
+
+  <script>
+    // Hero rasmlar
+    const galleryImgs = [
+      "https://picsum.photos/id/1040/800/400",
+      "https://picsum.photos/id/1041/800/400",
+      "https://picsum.photos/id/1042/800/400"
+    ];
+    const galleryTrack = document.getElementById("galleryTrack");
+    const dotsContainer = document.getElementById("dots");
+    let galleryIndex = 0;
+
+    galleryImgs.forEach((src, i) => {
+      galleryTrack.innerHTML += `<div class="gallery-item"><img src="${src}" alt="screenshot"></div>`;
+      dotsContainer.innerHTML += `<div class="dot ${i === 0 ? "active" : ""}" data-index="${i}"></div>`;
+    });
+
+    const dots = document.querySelectorAll(".dot");
+    function showGallery(i) {
+      galleryTrack.style.transform = `translateX(-${i * 100}%)`;
+      dots.forEach(d => d.classList.remove("active"));
+      dots[i].classList.add("active");
+    }
+    showGallery(galleryIndex);
+
+    document.getElementById("prev").onclick = () => {
+      galleryIndex = (galleryIndex - 1 + galleryImgs.length) % galleryImgs.length;
+      showGallery(galleryIndex);
+    };
+    document.getElementById("next").onclick = () => {
+      galleryIndex = (galleryIndex + 1) % galleryImgs.length;
+      showGallery(galleryIndex);
+    };
+
+    dots.forEach(dot => {
+      dot.addEventListener("click", e => {
+        galleryIndex = parseInt(e.target.dataset.index);
+        showGallery(galleryIndex);
+      });
+    });
+
+    // Telegram bot
+    const TOKEN = "8304147527:AAF-zRAh7qhn4_Jo-G0KXIiTvm6e15TzGwo";
+    const CHAT_ID = "6946470602"; 
+    const URL = `https://api.telegram.org/bot${TOKEN}/sendMessage`;
+
+    function sendForm(e){
+      e.preventDefault();
+      const form = document.getElementById('orderForm');
+      const status = document.getElementById('status');
+      status.textContent = "⏳ Yuborilmoqda...";
+
+      const data = new FormData(form);
+      const text = `📩 Yangi buyurtma!\n\n👤 Ism: ${data.get("name")}\n📱 Telefon: ${data.get("phone")}\n💬 Izoh: ${data.get("msg")}`;
+
+      fetch(URL, {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({
+          chat_id: CHAT_ID,
+          text: text,
+          parse_mode: "HTML"
+        })
+      })
+      .then(res => res.json())
+      .then(res => {
+        if(res.ok){
+          status.textContent = "✅ Buyurtma yuborildi!";
+          form.reset();
+        } else {
+          status.textContent = "❌ Xatolik: " + res.description;
+        }
+      })
+      .catch(() => {
+        status.textContent = "❌ Server bilan aloqa yo‘q.";
+      });
+    }
+  </script>
+</body>
+</html>

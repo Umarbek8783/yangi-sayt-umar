@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Katta Sayt — Umar</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #0d1117;
+      color: #fff;
+    }
+
+    /* navbar */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 40px;
+      background: #161b22;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    .navbar h1 {
+      font-size: 24px;
+      color: #00c3ff;
+    }
+    .navbar ul {
+      display: flex;
+      gap: 20px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .navbar a {
+      text-decoration: none;
+      color: #fff;
+      font-size: 16px;
+      transition: 0.3s;
+    }
+    .navbar a:hover {
+      color: #00c3ff;
+    }
+
+    /* hero */
+    .hero {
+      height: 80vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), 
+        url("https://picsum.photos/1600/900?grayscale") no-repeat center/cover;
+    }
+    .hero h2 {
+      font-size: 48px;
+      margin-bottom: 20px;
+      color: #00c3ff;
+    }
+    .hero p {
+      font-size: 20px;
+      max-width: 700px;
+      line-height: 1.6;
+    }
+    .hero button {
+      margin-top: 20px;
+      padding: 12px 30px;
+      font-size: 16px;
+      border: none;
+      border-radius: 8px;
+      background: #00c3ff;
+      color: #000;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .hero button:hover {
+      background: #009fd1;
+    }
+
+    /* container */
+    .container {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 60px 20px;
+    }
+
+    h2 {
+      text-align: center;
+      font-size: 36px;
+      margin-bottom: 40px;
+      color: #00c3ff;
+    }
+
+    /* services */
+    .services {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 25px;
+    }
+    .service {
+      padding: 25px;
+      border-radius: 16px;
+      background: #161b22;
+      border: 1px solid #2d333b;
+      text-align: center;
+      transition: 0.3s;
+    }
+    .service:hover {
+      transform: translateY(-8px);
+      border-color: #00c3ff;
+      box-shadow: 0 8px 20px rgba(0,195,255,0.3);
+    }
+    .service i {
+      font-size: 40px;
+      margin-bottom: 15px;
+      color: #00c3ff;
+    }
+    .service h3 {
+      font-size: 22px;
+      margin-bottom: 10px;
+    }
+    .service p {
+      font-size: 15px;
+      color: #aaa;
+      line-height: 1.6;
+    }
+
+    /* footer */
+    footer {
+      background: #161b22;
+      text-align: center;
+      padding: 20px;
+      margin-top: 40px;
+      border-top: 1px solid #2d333b;
+    }
+    footer p {
+      color: #aaa;
+      margin: 0;
+    }
+  </style>
+
+  <!-- font awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- navbar -->
+  <div class="navbar">
+    <h1>UmarSite</h1>
+    <ul>
+      <li><a href="#">Bosh sahifa</a></li>
+      <li><a href="#">Xizmatlar</a></li>
+      <li><a href="#">Aloqa</a></li>
+    </ul>
+  </div>
+
+  <!-- hero -->
+  <section class="hero">
+    <h2>Biz bilan kelajakni yarating!</h2>
+    <p>Bizning xizmatlarimiz orqali siz biznesingizni internetda rivojlantirishingiz va zamonaviy texnologiyalarni oson o‘zlashtirishingiz mumkin.</p>
+    <button>Batafsil</button>
+  </section>
+
+  <!-- services -->
+  <div class="container">
+    <h2>Bizning Xizmatlar</h2>
+    <div class="services">
+      <div class="service">
+        <i class="fas fa-laptop-code"></i>
+        <h3>Veb Dasturlash</h3>
+        <p>Biz siz uchun zamonaviy va tezkor web-saytlar ishlab chiqamiz.</p>
+      </div>
+      <div class="service">
+        <i class="fas fa-mobile-alt"></i>
+        <h3>Mobil Ilovalar</h3>
+        <p>Android va iOS platformalari uchun ilovalar yaratib beramiz.</p>
+      </div>
+      <div class="service">
+        <i class="fas fa-bullhorn"></i>
+        <h3>Marketing</h3>
+        <p>Sizning biznesingizni internetda keng targ‘ib qilamiz.</p>
+      </div>
+      <div class="service">
+        <i class="fas fa-shield-alt"></i>
+        <h3>Xavfsizlik</h3>
+        <p>Saytingiz va ma’lumotlaringizni himoya qilish xizmatlari.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- footer -->
+  <footer>
+    <p>&copy; 2025 UmarSite. Barcha huquqlar himoyalangan.</p>
+  </footer>
+
+</body>
+</html>

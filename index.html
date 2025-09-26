@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Umar — Professional Portfolio</title>
+  <link rel="stylesheet" href="./mian.css">
+  <meta name="description" content="Umar — landing, vizitka va internet-do'konlar uchun zamonaviy sayt shabloni." />
+  <style>
+    :root{
+      --bg:#0b1223; --card:#0f172a; --text:#e5e7eb; --muted:#94a3b8;
+      --brand1:#22d3ee; --brand2:#a78bfa; --ring:rgba(34,211,238,0.14);
+      --accent:#ff6b4a;
+    }
+    *{box-sizing:border-box} html,body{height:100%;margin:0;font-family:Inter,system-ui,Arial;color:var(--text);background:
+      radial-gradient(1200px 600px at 10% -10%,#1f2937 0%,#0b1223 45%,#070b16 100%),var(--bg)}
+    a{color:inherit;text-decoration:none}
+    .container{max-width:1120px;margin:0 auto;padding:20px}
+    /* NAV */
+    .nav{position:sticky;top:0;padding:10px 0;background:linear-gradient(180deg,rgba(11,18,35,.92),transparent);backdrop-filter:blur(6px);z-index:60}
+    .nav-inner{display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .brand .logo-mark{width:44px;height:44px;border-radius:10px;background:linear-gradient(90deg,var(--brand1),var(--brand2));display:flex;align-items:center;justify-content:center;font-weight:700;color:#071026}
+    .brand .txt{line-height:1}
+    .brand .txt .title{font-weight:700}
+    .brand .txt .sub{font-size:12px;color:var(--muted)}
+    nav.menu{display:flex;gap:12px;align-items:center}
+    nav.menu a{padding:8px 12px;border-radius:10px;color:var(--muted);font-weight:600}
+    nav.menu a:hover{background:#ffffff08;color:var(--text)}
+    .btn{padding:9px 14px;border-radius:10px;border:1px solid #ffffff14;background:linear-gradient(180deg,#ffffff04,#ffffff02);cursor:pointer}
+    /* burger */
+    .burger{display:none;background:transparent;border:0;color:var(--text);font-size:22px}
+    @media(max-width:860px){
+      nav.menu{display:none}
+      .burger{display:block}
+    }
+
+    /* HERO */
+    .hero{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:center;padding:44px 0}
+    @media (max-width:860px){.hero{grid-template-columns:1fr;padding:28px 0}}
+    h1{font-size:clamp(26px,4.6vw,44px);margin:6px 0}
+    .lead{color:var(--muted);font-size:15px}
+
+    .card{background:linear-gradient(180deg,#071026bb,#0b1223cc);border-radius:12px;padding:16px;border:1px solid #ffffff0f}
+    .shadow{box-shadow:0 18px 40px rgba(2,6,23,0.6)}
+
+    /* services */
+    .services{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
+    @media (max-width:1200px){.services{grid-template-columns:repeat(2,1fr)}}
+    @media (max-width:1000px){.services{grid-template-columns:1fr}}
+    .service{padding:12px;border-radius:10px;background:#ffffff04;border:1px solid #ffffff06}
+
+    /* gallery big */
+    .gallery-wrap{position:relative;overflow:hidden;border-radius:12px}
+    .gallery-track{display:flex;transition:transform .6s ease;will-change:transform}
+    .gallery-item{min-width:100%;flex-shrink:0}
+    .gallery-item img{width:100%;height:360px;object-fit:cover;display:block;border-radius:8px}
+    .gallery-dots{position:absolute;left:50%;transform:translateX(-50%);bottom:12px;display:flex;gap:8px;z-index:30}
+    .dot{width:10px;height:10px;border-radius:50%;background:#ffffff44;cursor:pointer;box-shadow:0 2px 6px #0006}
+    .dot.active{background:linear-gradient(90deg,var(--brand1),var(--brand2));box-shadow:0 10px 24px #0008}
+    .gallery-controls{position:absolute;top:50%;left:0;right:0;display:flex;justify-content:space-between;transform:translateY(-50%);pointer-events:none}
+    .ctrl{pointer-events:auto;background:rgba(0,0,0,0.45);border:0;padding:8px;border-radius:999px;margin:0 10px;color:var(--text);cursor:pointer}
+
+    /* preview card */
+    .preview{border-radius:10px;overflow:hidden}
+    .preview img{width:100%;height:220px;object-fit:cover;display:block}
+    .thumbs{display:flex;gap:8px;margin-top:12px}
+    .thumbs img{width:70px;height:48px;object-fit:cover;border-radius:8px;cursor:pointer;opacity:.75;border:2px solid transparent}
+    .thumbs img.active{opacity:1;border-color:var(--brand1)}
+
+    /* contact */
+    .contact{display:grid;grid-template-columns:1fr 360px;gap:18px;margin-top:18px}
+    @media (max-width:880px){.contact{grid-template-columns:1fr}}
+    input,textarea,select{width:100%;padding:10px;border-radius:10px;border:1px solid #334155;background:#071026;color:var(--text);outline:none}
+    input:focus,textarea:focus,select:focus{box-shadow:0 0 0 6px var(--ring);border-color:var(--brand1)}
+    label{display:block;margin-bottom:6px;color:var(--muted);font-size:13px}
+
+    footer{margin-top:28px;padding:20px 0;border-top:1px solid #ffffff10;color:var(--muted)}
+    .muted{color:var(--muted)}
+    .flex{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+
+    /* small helpers */
+    .center{text-align:center}
+  </style>
+</head>
+<body>
+  <!-- NAV -->
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="#">
+        <div class="logo-mark">UD</div>
+        <div class="txt">
+          <div class="title">Umar <span style="background:linear-gradient(90deg,var(--brand1),var(--brand2));-webkit-background-clip:text;background-clip:text;color:transparent">Dev</span></div>
+          <div class="sub">Web • Bot • SEO</div>
+        </div>
+      </a>
+
+      <nav class="menu" role="navigation" aria-label="Asosiy menyu">
+        <a href="./Umar.html">Portfel</a>
+        <a href="./Xizmatlar.html">Xizmatlar</a>
+        <a href="./buyurtma.html">Buyurtma</a>
+        <a href="./Aloq.html">Aloqa</a>
+        <a href="./gpt.html">ChatGpt</a>
+        <a href="./xizmatlarm.html">Xizmatlarm </a>
+        <a href="./bita.html">natija</a>
+        <a href="./rasimlar.html">rasimlar</a>
+        <a href="./funksiylar.html">Yangi funksiyalar</a>
+        <a class="btn" href="./buyurtma.html">Buyurtma berish</a>
+      </nav>
+
+      <button class="burger" id="burger" aria-label="menu">☰</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- HERO -->
+    <section class="hero" id="top">
+      <div>
+        <span style="display:inline-block;padding:6px 10px;border-radius:999px;background:linear-gradient(90deg,#0ea5e91a,#a78bfa22);color:#7dd3fc;font-size:12px">Professional</span>
+        <h1>Umar bilan sayt yaratish — tez, chiroyli va konversiyaga yo‘naltirilgan</h1>
+        <p class="lead">Landing, vizitka yoki internet-do'kon — men siz uchun to'liq moslashuvchan va tez yuklanadigan sayt tayyorlab beraman.</p>
+
+        <div class="flex" style="margin-top:14px">
+          <a class="btn" href="#buyurtma">🚀 Buyurtma berish</a>
+          <a class="btn" href="#portfel">🖼 Portfel</a>
+        </div>
+
+        <div class="services" id="services" style="margin-top:22px">
+          <div class="service card"><strong>Landing sahifa</strong><div class="muted">Tez konvertatsiya uchun optimallashtirilgan</div></div>
+          <div class="service card"><strong>Vizitka sayt</strong><div class="muted">Kompaniya yoki shaxs uchun oddiy va chiroyli</div></div>
+          <div class="service card"><strong>Internet-do'kon</strong><div class="muted">To'lov va katalog integratsiyasi</div></div>
+          <div class="service card"><strong>SEO</strong><div class="muted">Meta, schema va tezlik optimizatsiyasi</div></div>
+          <div class="service card"><strong>Portfel</strong><div class="muted">Ishlarni chiroyli ko'rsatish</div></div>
+          <div class="service card"><strong>Qo'llab-quvvatlash</strong><div class="muted">Domen, hosting, yangilash</div></div>
+        </div>
+      </div>
+
+      <!-- preview panel -->
+      <aside class="card shadow">
+        <h3 style="margin:0 0 12px">Preview</h3>
+        <div class="preview" id="heroPreview"><!-- JS will populate --></div>
+
+        <div class="thumbs" id="thumbs" aria-hidden="false" style="margin-top:12px"></div>
+
+        <div style="margin-top:12px;display:flex;gap:8px;justify-content:space-between;align-items:center">
+          <div class="muted">Avto-ozgartirish: <span id="autoState">yoqilgan</span></div>
+          <div>
+            <button class="btn" id="prevPreview">⬅</button>
+            <button class="btn" id="nextPreview">➡</button>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- PORTFEL -->
+    <section id="portfel" style="margin-top:8px">
+      <h2 class="center">Portfel — avtomatik skrinshotlar</h2>
+      <div class="card gallery-wrap" id="mainCarousel" tabindex="0" aria-roledescription="carousel">
+        <div class="gallery-track" id="galleryTrack" role="list"></div>
+
+        <div class="gallery-controls" aria-hidden="true">
+          <div style="display:flex;align-items:center">
+            <button class="ctrl" id="prev">‹</button>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:flex-end">
+            <button class="ctrl" id="next">›</button>
+          </div>
+        </div>
+
+        <div class="gallery-dots" id="dots" role="tablist" aria-label="Gallery dots"></div>
+      </div>
+    </section>
+
+    <!-- CONTACT / BUYURTMA -->
+    <section id="aloqa" style="margin-top:22px">
+      <h2 class="center">Aloqa va Buyurtma</h2>
+      <div class="contact">
+        <form id="buyurtma" class="card" onsubmit="return handleSubmit(event)" aria-label="Buyurtma form">
+          <label for="name">Ism</label>
+          <input id="name" name="name" placeholder="Ismingiz" required />
+
+          <label for="phone">Telefon yoki Telegram</label>
+          <input id="phone" name="phone" placeholder="+998 90 123 45 67" required />
+
+          <label for="type">Sayt turi</label>
+          <select id="type" name="type">
+            <option>Landing</option>
+            <option>Vizitka</option>
+            <option>Internet-do'kon</option>
+            <option>Blog</option>
+          </select>
+
+          <label for="msg">Qisqacha izoh</label>
+          <textarea id="msg" name="msg" rows="4" placeholder="Ma'lumot, muddat va byudjet"></textarea>
+
+          <div style="margin-top:10px;display:flex;gap:10px;align-items:center">
+            <button class="btn" type="submit">📩 So'rov yuborish</button>
+            <span id="status" class="muted">Biz tez orada javob beramiz</span>
+          </div>
+        </form>
+
+        <aside class="card">
+          <h3>Kontakt</h3>
+          <p class="muted">Quyidagi kanallardan yozing:</p>
+          <div style="margin-top:10px;display:flex;flex-direction:column;gap:8px">
+            <a class="btn" href="https://t.me/Umarbek_59" target="_blank">Telegram</a>
+            <a class="btn" href="#" target="_blank">YouTube</a>
+            <div style="margin-top:8px;color:var(--muted)">📞 +998 97 125 99 91</div>
+            <div style="color:var(--muted)">📧 umaryoldoshov000@gmail.com</div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <footer>
+      <div class="container" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+        <div>© <span id="y"></span> Umar — Barcha huquqlar himoyalangan</div>
+        <div class="muted">Made with ❤️ — Professional and fast</div>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    // year
+    document.getElementById('y').textContent = new Date().getFullYear();
+
+    // images (you can replace seeds with your real images)
+    const IMAGES = [
+      'https://picsum.photos/seed/ud1/1400/840',
+      'https://picsum.photos/seed/ud2/1400/840',
+      'https://picsum.photos/seed/ud3/1400/840',
+      'https://picsum.photos/seed/ud5/1400/840'
+    ];
+
+    // build gallery + dots + thumbs
+    const track = document.getElementById('galleryTrack');
+    const dots = document.getElementById('dots');
+    const thumbs = document.getElementById('thumbs');
+    const heroPreview = document.getElementById('heroPreview');
+
+    IMAGES.forEach((src, i) => {
+      // gallery item
+      const item = document.createElement('div');
+      item.className = 'gallery-item';
+      item.setAttribute('role','listitem');
+      item.innerHTML = `<img loading="lazy" src="${src}" alt="Portfolio ${i+1}">`;
+      track.appendChild(item);
+
+      // dot
+      const d = document.createElement('div');
+      d.className = 'dot';
+      d.dataset.i = i;
+      d.setAttribute('role','tab');
+      d.setAttribute('aria-label','Slide '+(i+1));
+      dots.appendChild(d);
+
+      // thumb
+      const t = document.createElement('img');
+      t.src = src;
+      t.alt = 'thumb '+(i+1);
+      t.loading = 'lazy';
+      t.dataset.i = i;
+      t.addEventListener('click', ()=> goTo(i));
+      thumbs.appendChild(t);
+    });
+
+    const items = track.children;
+    const total = items.length;
+    let idx = 0;
+    let carouselTimer = null;
+    let autoOn = true;
+
+    function updateDots(){ Array.from(dots.children).forEach((d,ii)=> d.classList.toggle('active', ii===idx)); }
+    function updateThumbs(){
+      Array.from(thumbs.children).forEach((t,ii)=> t.classList.toggle('active', ii===idx));
+    }
+    function goTo(i){
+      idx = (i + total) % total;
+      track.style.transform = `translateX(${-idx*100}%)`;
+      updateDots();
+      updateThumbs();
+      showHero(idx); // keep hero preview in sync
+    }
+
+    document.getElementById('prev').addEventListener('click', ()=> goTo(idx-1));
+    document.getElementById('next').addEventListener('click', ()=> goTo(idx+1));
+    dots.addEventListener('click', (e)=>{ if(e.target.classList.contains('dot')) goTo(Number(e.target.dataset.i)); });
+
+    // autoplay
+    function startAuto(){ stopAuto(); carouselTimer = setInterval(()=> goTo(idx+1), 3500); document.getElementById('autoState').textContent='yoqilgan'; autoOn=true; }
+    function stopAuto(){ if(carouselTimer) clearInterval(carouselTimer); carouselTimer = null; document.getElementById('autoState').textContent='o‘chirilgan'; autoOn=false; }
+
+    const mainCarousel = document.getElementById('mainCarousel');
+    mainCarousel.addEventListener('mouseenter', stopAuto);
+    mainCarousel.addEventListener('mouseleave', startAuto);
+    mainCarousel.addEventListener('focusin', stopAuto);
+    mainCarousel.addEventListener('focusout', startAuto);
+
+    // keyboard left/right
+    mainCarousel.addEventListener('keydown', (e)=>{ if(e.key==='ArrowLeft') goTo(idx-1); if(e.key==='ArrowRight') goTo(idx+1); });
+
+    // hero preview functions
+    let heroIdx = 0;
+    function showHero(i){
+      heroIdx = (i + IMAGES.length) % IMAGES.length;
+      heroPreview.innerHTML = `<img src="${IMAGES[heroIdx]}" alt="Preview ${heroIdx+1}" loading="lazy">`;
+    }
+    document.getElementById('prevPreview').addEventListener('click', ()=>{ goTo(idx-1); });
+    document.getElementById('nextPreview').addEventListener('click', ()=>{ goTo(idx+1); });
+
+    // burger menu toggle (simple)
+    const burger = document.getElementById('burger');
+    burger.addEventListener('click', ()=> {
+      const nav = document.querySelector('nav.menu');
+      if(nav.style.display === 'flex'){ nav.style.display = 'none'; burger.textContent = '☰'; }
+      else { nav.style.display = 'flex'; burger.textContent = '✕'; }
+    });
+
+    // init
+    goTo(0);
+    startAuto();
+
+    // ---------------------------
+    // Form submit: send to Telegram
+    // ---------------------------
+    // NOTE: TOKEN and CHAT_ID are included below. If you want, replace them with your own.
+    const TOKEN = "8304147527:AAF-zRAh7qhn4_Jo-G0KXIiTvm6e15TzGwo";
+    const CHAT_ID = "6946470602";
+    const URL = `https://api.telegram.org/bot${TOKEN}/sendMessage`;
+
+    async function handleSubmit(e){
+      e.preventDefault();
+      const form = e.target;
+      const status = document.getElementById('status');
+      status.textContent = "⏳ Yuborilmoqda...";
+
+      const data = new FormData(form);
+      const text = `📩 Yangi so'rov!\n\n👤 Ism: ${data.get("name")}\n📱 Kontakt: ${data.get("phone")}\n🌐 Sayt turi: ${data.get("type")}\n💬 Izoh: ${data.get("msg") || '—'}`;
+
+      try {
+        const res = await fetch(URL, {
+          method: "POST",
+          headers: {"Content-Type":"application/json"},
+          body: JSON.stringify({ chat_id: CHAT_ID, text, parse_mode: "HTML" })
+        });
+        const j = await res.json();
+        if(j.ok){
+          status.textContent = "✅ So'rovingiz yuborildi! Tez orada bog'lanamiz.";
+          form.reset();
+        } else {
+          status.textContent = "❌ Xato: " + (j.description || 'server javobi xato');
+        }
+      } catch (err){
+        console.error(err);
+        status.textContent = "❌ Server bilan aloqa yo‘q — internet tekshiring yoki keyinroq urinib ko‘ring.";
+      }
+      return false;
+    }
+
+    // Accessibility: trap focus on carousel when focused
+    // (already added keyboard handlers)
+
+    // End of script
+  </script>
+</body>
+</html>

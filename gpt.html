@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Umar — Savol-Javob Chat</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #0f172a;
+      color: #e5e7eb;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .chat-container {
+      width: 100%;
+      max-width: 500px;
+      background: #1e293b;
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      height: 80vh;
+      box-shadow: 0 0 20px rgba(0,0,0,0.4);
+    }
+    .chat-header {
+      padding: 15px;
+      background: #0ea5e9;
+      color: #021022;
+      font-weight: bold;
+      text-align: center;
+      border-radius: 12px 12px 0 0;
+    }
+    .chat-messages {
+      flex: 1;
+      padding: 15px;
+      overflow-y: auto;
+      background: #0f172a;
+    }
+    .message {
+      margin: 10px 0;
+      padding: 10px 14px;
+      border-radius: 10px;
+      max-width: 80%;
+      line-height: 1.4;
+    }
+    .user {
+      background: #0ea5e9;
+      color: #021022;
+      margin-left: auto;
+    }
+    .assistant {
+      background: #1e293b;
+      border: 1px solid #334155;
+      color: #e5e7eb;
+      margin-right: auto;
+    }
+    .chat-input {
+      display: flex;
+      padding: 10px;
+      background: #1e293b;
+      border-radius: 0 0 12px 12px;
+    }
+    .chat-input textarea {
+      flex: 1;
+      resize: none;
+      border: none;
+      border-radius: 8px;
+      padding: 10px;
+      outline: none;
+      font-size: 14px;
+      background: #0f172a;
+      color: #e5e7eb;
+    }
+    .chat-input button {
+      margin-left: 10px;
+      padding: 0 20px;
+      background: #0ea5e9;
+      border: none;
+      border-radius: 8px;
+      color: #021022;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .chat-input button:hover {
+      background: #38bdf8;
+    }
+  </style>
+</head>
+<body>
+  <div class="chat-container">
+    <div class="chat-header">💬 Umar — Savol Javob Chat</div>
+    <div class="chat-messages" id="chat"></div>
+    <div class="chat-input">
+      <textarea id="input" placeholder="Savolingizni yozing..." rows="1"></textarea>
+      <button id="sendBtn">Yuborish</button>
+    </div>
+  </div>
+
+  <script>
+    const chat = document.getElementById("chat");
+    const input = document.getElementById("input");
+    const sendBtn = document.getElementById("sendBtn");
+
+    // Tayyor savol-javoblar ro'yxati
+    const qa = {
+      "salom": "Salom! Yaxshimisiz? 😊",
+      "isming nima": "Mening ismim UmarBot 🤖",
+      "qayerdansan": "Men internet olamidanman 🌍",
+      "sport haqida gapir": "Sport sog‘liq uchun foydali! 💪 Har kuni 30 daqiqa mashq qilish kerak.",
+      "xayr": "Xayr! Yaxshi kun tilayman 👋"
+    };
+
+    function addMessage(text, sender) {
+      const msg = document.createElement("div");
+      msg.classList.add("message", sender);
+      msg.textContent = text;
+      chat.appendChild(msg);
+      chat.scrollTop = chat.scrollHeight;
+    }
+
+    function sendMessage() {
+      const text = input.value.trim().toLowerCase();
+      if (!text) return;
+      addMessage(text, "user");
+      input.value = "";
+
+      setTimeout(() => {
+        let reply = qa[text] || "🤔 Kechirasiz, bu savolni tushunmadim.";
+        addMessage(reply, "assistant");
+      }, 600);
+    }
+
+    sendBtn.addEventListener("click", sendMessage);
+    input.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" && !e.shiftKey) {
+        e.preventDefault();
+        sendMessage();
+      }
+    });
+  </script>
+</body>
+</html>

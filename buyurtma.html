@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Umar — Portfolio</title>
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <style>
+    body { font-family: Arial, sans-serif; background:#f4f4f4; margin:0; }
+    h1,h2{text-align:center;margin:20px 0;}
+
+    /* === HEADER === */
+    header{
+      background:#111;
+      padding:15px 40px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      position:sticky;
+      top:0;
+      z-index:1000;
+    }
+    header .logo{font-size:22px;font-weight:bold;color:#fff;}
+    nav ul{list-style:none;display:flex;gap:20px;}
+    nav a{text-decoration:none;color:#ccc;font-weight:bold;}
+    nav a:hover{color:#fff;}
+
+    /* HERO */
+    .hero{text-align:center; padding:30px;}
+    .hero img{width:100%;max-width:900px;border-radius:12px;box-shadow:0 4px 10px rgba(0,0,0,0.2);}
+
+    /* PORTFOLIO */
+    #portfolio{
+      background:#fff;
+      padding:50px 20px;
+    }
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:20px;
+      max-width:1000px;
+      margin:auto;
+    }
+    .card{
+      background:#f9f9f9;
+      border-radius:12px;
+      box-shadow:0 4px 10px rgba(0,0,0,0.1);
+      overflow:hidden;
+      transition:.3s;
+    }
+    .card img{width:100%; display:block;}
+    .card:hover{transform:translateY(-5px);}
+
+    /* BUYURTMA */
+    #buyurtma { 
+      background:#fff; 
+      padding:50px 20px; 
+      margin:40px auto; 
+      max-width:600px; 
+      border-radius:12px; 
+      box-shadow:0 4px 10px rgba(0,0,0,0.2);
+    }
+    form{display:flex;flex-direction:column;gap:15px;}
+    input,textarea{
+      padding:12px;
+      border:1px solid #ccc;
+      border-radius:8px;
+      font-size:16px;
+      width:100%;
+    }
+    textarea{min-height:100px;resize:vertical;}
+    button{background:#111;color:#fff;padding:12px;border:none;border-radius:8px;cursor:pointer;font-size:16px;font-weight:bold;}
+    button:hover{background:#333;}
+
+    /* ALOQA */
+    #aloqa{background:#eee;padding:40px;text-align:center;}
+    
+    /* RESPONSIVE */
+    @media(max-width:600px){
+      header{flex-direction:column;gap:10px;text-align:center;}
+      nav ul{flex-direction:column;gap:10px;}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="logo">🌟 Umar</div>
+    <nav>
+      <ul>
+        <li><a href="#hero">Asosiy</a></li>
+        <li><a href="#portfolio">Portfolio</a></li>
+        <li><a href="#buyurtma">Buyurtma</a></li>
+        <li><a href="#aloqa">Aloqa</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <div class="hero" id="hero">
+    <h1 data-aos="fade-up">Umar Portfolio</h1>
+    <img src="https://picsum.photos/id/1015/900/400" alt="hero" data-aos="zoom-in">
+  </div>
+
+  <!-- PORTFOLIO -->
+  <section id="portfolio">
+    <h2 data-aos="fade-up">Mening Ishlarim</h2>
+    <div class="grid">
+      <div class="card" data-aos="fade-right">
+        <img src="https://picsum.photos/id/1040/400/250" alt="ish">
+        <div style="padding:15px;">💻 Veb-sayt loyihasi</div>
+      </div>
+      <div class="card" data-aos="fade-up">
+        <img src="https://picsum.photos/id/1041/400/250" alt="ish">
+        <div style="padding:15px;">📱 Telegram Bot</div>
+      </div>
+      <div class="card" data-aos="fade-left">
+        <img src="https://picsum.photos/id/1042/400/250" alt="ish">
+        <div style="padding:15px;">🎨 Dizayn ishlari</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BUYURTMA -->
+  <section id="buyurtma">
+    <h2>Buyurtma Berish</h2>
+    <form id="orderForm" onsubmit="sendForm(event)">
+      <input type="text" name="name" placeholder="Ismingiz" required>
+      <input type="tel" name="phone" placeholder="Telefon raqamingiz" required>
+      <textarea name="msg" placeholder="Izoh yoki talablaringiz..."></textarea>
+      <button type="submit">Yuborish</button>
+    </form>
+    <p id="status" style="text-align:center;margin-top:15px;color:green;font-weight:bold;"></p>
+  </section>
+
+  <!-- ALOQA -->
+  <section id="aloqa">
+    <h2>Aloqa</h2>
+    <p>📞 Telefon: +998 90 123 45 67</p>
+    <p>💬 Telegram: @username</p>
+    <p>📧 Email: umar@example.com</p>
+  </section>
+
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    AOS.init();
+
+    // Telegram bot sozlamalari
+    const TOKEN = "8304147527:AAF-zRAh7qhn4_Jo-G0KXIiTvm6e15TzGwo";
+    const CHAT_ID = "6946470602"; 
+    const URL = `https://api.telegram.org/bot${TOKEN}/sendMessage`;
+
+    function sendForm(e){
+      e.preventDefault();
+      const form = document.getElementById('orderForm');
+      const status = document.getElementById('status');
+      status.textContent = "⏳ Yuborilmoqda...";
+
+      const data = new FormData(form);
+      const text = `📩 Yangi buyurtma!\n\n👤 Ism: ${data.get("name")}\n📱 Telefon: ${data.get("phone")}\n💬 Izoh: ${data.get("msg")}`;
+
+      fetch(URL, {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({
+          chat_id: CHAT_ID,
+          text: text,
+          parse_mode: "HTML"
+        })
+      })
+      .then(res => res.json())
+      .then(res => {
+        if(res.ok){
+          status.textContent = "✅ Buyurtma yuborildi!";
+          form.reset();
+        } else {
+          status.textContent = "❌ Xatolik: " + res.description;
+        }
+      })
+      .catch(() => {
+        status.textContent = "❌ Server bilan aloqa yo‘q.";
+      });
+    }
+  </script>
+
+</body>
+</html>

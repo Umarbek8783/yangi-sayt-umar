@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Umar — Unique Portfolio</title>
+  <style>
+    /* === GLOBAL === */
+    * {margin:0;padding:0;box-sizing:border-box;}
+    body {font-family: Arial, sans-serif; background:#111; color:#fff;}
+    html { scroll-behavior: smooth; }
+
+    /* === HEADER / NAVBAR === */
+    header {
+      background:#000;
+      padding:15px 40px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      position:sticky;
+      top:0;
+      z-index:1000;
+      box-shadow:0 2px 10px rgba(0,0,0,0.8);
+    }
+    .logo {
+      font-size:22px;
+      font-weight:bold;
+      letter-spacing:2px;
+      color:#fff;
+    }
+    nav ul {
+      list-style:none;
+      display:flex;
+      gap:20px;
+    }
+    nav a {
+      text-decoration:none;
+      color:#ccc;
+      font-weight:bold;
+      transition:0.3s;
+      padding:5px 10px;
+      border-radius:6px;
+    }
+    nav a:hover {
+      color:#fff;
+      background:linear-gradient(90deg,#ff416c,#ff4b2b);
+      box-shadow:0 0 10px #ff4b2b;
+    }
+
+    /* === HERO === */
+    h1 {text-align:center; padding:20px; font-size:32px; letter-spacing:2px;}
+    .hero {position:relative; max-width:800px; margin:30px auto; overflow:hidden; border-radius:14px; box-shadow:0 4px 25px rgba(0,0,0,0.6);}
+    #heroPreview img {width:100%; display:block; animation:fadeSlide 1s ease;}
+    .controls {position:absolute; top:50%; width:100%; display:flex; justify-content:space-between; transform:translateY(-50%);}
+    .controls button {background:rgba(255,255,255,0.2); border:none; color:#fff; padding:12px; cursor:pointer; border-radius:50%; transition:0.3s; font-size:20px;}
+    .controls button:hover {background:#fff; color:#111; transform:scale(1.2);}
+
+    /* === GALLERY === */
+    .gallery {max-width:800px; margin:50px auto; position:relative; overflow:hidden; border-radius:14px; box-shadow:0 4px 25px rgba(0,0,0,0.6);}
+    .gallery-track {display:flex; transition: transform 0.6s cubic-bezier(.68,-0.55,.27,1.55);}
+    .gallery-item {min-width:100%;}
+    .gallery-item img {width:100%; display:block;}
+    .gallery-controls {position:absolute; top:50%; width:100%; display:flex; justify-content:space-between; transform:translateY(-50%);}
+    .gallery-controls button {background:rgba(255,255,255,0.2); border:none; color:#fff; padding:12px; cursor:pointer; border-radius:50%; transition:0.3s; font-size:20px;}
+    .gallery-controls button:hover {background:#fff; color:#111; transform:scale(1.2);}
+
+    /* === DOTS PROGRESS === */
+    .dots {display:flex; justify-content:center; margin:15px 0; gap:8px;}
+    .dot {width:30px; height:6px; border-radius:3px; background:#555; cursor:pointer; overflow:hidden;}
+    .dot.active {background:linear-gradient(90deg,#fff 50%,#333 50%); background-size:200% 100%; background-position:right; animation:progress 3s linear forwards;}
+    
+    /* === SERVICES === */
+    #xizmatlar {padding:50px 20px; background:#1c1c1c; margin:40px auto;}
+    #xizmatlar h2{text-align:center;margin-bottom:30px;}
+    .services {display:grid; grid-template-columns: repeat(auto-fit,minmax(250px,1fr)); gap:20px; max-width:1000px; margin:0 auto;}
+    .service-card {background:#222; padding:25px; border-radius:12px; text-align:center; box-shadow:0 4px 8px rgba(0,0,0,0.4); transition:0.3s;}
+    .service-card:hover {transform:translateY(-5px); box-shadow:0 6px 12px rgba(0,0,0,0.6);}
+    .service-card h3 {margin-bottom:15px; color:#ff4b2b;}
+    .service-card p {color:#bbb; font-size:15px;}
+
+    /* === CONTACT FORM === */
+    #contact {padding:50px 20px; text-align:center;}
+    form {max-width:500px; margin:0 auto; display:flex; flex-direction:column; gap:15px;}
+    input,textarea {padding:12px; border:none; border-radius:8px; font-size:15px;}
+    button {padding:12px; border:none; border-radius:8px; background:#ff4b2b; color:#fff; font-weight:bold; cursor:pointer; transition:0.3s;}
+    button:hover {background:#ff6a4d;}
+    #status {margin-top:15px; font-weight:bold;}
+
+    /* === FOOTER === */
+    footer {background:#000; text-align:center; padding:20px; margin-top:40px; color:#777;}
+
+    /* === ANIMATIONS === */
+    @keyframes fadeSlide {
+      from {opacity:0; transform:translateX(20px);}
+      to {opacity:1; transform:translateX(0);}
+    }
+    @keyframes progress {
+      from {background-position:right;}
+      to {background-position:left;}
+    }
+
+    /* === RESPONSIVE === */
+    @media(max-width:600px){
+      header {flex-direction:column; gap:10px; text-align:center;}
+      nav ul {flex-direction:column; gap:10px;}
+      h1{font-size:22px;}
+      .controls button, .gallery-controls button {padding:8px; font-size:16px;}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="logo">🌟 Umar</div>
+    <nav>
+      <ul>
+        <li><a href="#hero">Asosiy</a></li>
+        <li><a href="#gallery">Galereya</a></li>
+        <li><a href="#xizmatlar">Xizmatlar</a></li>
+        <li><a href="#contact">Aloqa</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <h1>🌟 Umar Portfolio 🌟</h1>
+
+  <!-- HERO -->
+  <div class="hero" id="hero">
+    <div id="heroPreview"></div>
+    <div class="controls">
+      <button id="prevPreview">❮</button>
+      <button id="nextPreview">❯</button>
+    </div>
+  </div>
+
+  <!-- GALLERY -->
+  <div class="gallery" id="gallery">
+    <div class="gallery-track" id="galleryTrack"></div>
+    <div class="gallery-controls">
+      <button id="prev">❮</button>
+      <button id="next">❯</button>
+    </div>
+  </div>
+  <div class="dots" id="dots"></div>
+
+  <!-- SERVICES -->
+  <section id="xizmatlar">
+    <h2>Mening Xizmatlarim</h2>
+    <div class="services">
+      <div class="service-card">
+        <h3>🌐 Web-dizayn</h3>
+        <p>Zamonaviy va mobilga mos web-sayt dizaynlari yarataman.</p>
+      </div>
+      <div class="service-card">
+        <h3>💻 Landing Page</h3>
+        <p>Biznesingiz uchun samarali landing page tayyorlayman.</p>
+      </div>
+      <div class="service-card">
+        <h3>🛒 Internet-do‘kon</h3>
+        <p>Onlayn savdo uchun qulay internet-do‘kon saytlar ishlab chiqaman.</p>
+      </div>
+      <div class="service-card">
+        <h3>🚀 SEO va Reklama</h3>
+        <p>Saytingizni Google’da yuqoriga olib chiqish va reklama xizmatlari.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <h2>📩 Aloqa</h2>
+    <form onsubmit="sendOrder(event)">
+      <input type="text" id="name" placeholder="Ismingiz" required>
+      <input type="tel" id="phone" placeholder="Telefon raqamingiz" required>
+      <textarea id="comment" rows="4" placeholder="Xabaringiz"></textarea>
+      <button type="submit">Yuborish</button>
+      <div id="status"></div>
+    </form>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    © 2025 Umar Portfolio | Barcha huquqlar himoyalangan
+  </footer>
+
+  <script>
+    // === HERO SLIDER ===
+    const previewImgs = [
+      "https://picsum.photos/id/1015/800/400",
+      "https://picsum.photos/id/1025/800/400",
+      "https://picsum.photos/id/1035/800/400"
+    ];
+    let previewIndex = 0;
+    const heroPreview = document.getElementById("heroPreview");
+    function showPreview(i){ heroPreview.innerHTML = `<img src="${previewImgs[i]}" alt="preview">`; }
+    showPreview(previewIndex);
+    document.getElementById("prevPreview").onclick=()=>{previewIndex=(previewIndex-1+previewImgs.length)%previewImgs.length;showPreview(previewIndex);}
+    document.getElementById("nextPreview").onclick=()=>{previewIndex=(previewIndex+1)%previewImgs.length;showPreview(previewIndex);}
+    setInterval(()=>{previewIndex=(previewIndex+1)%previewImgs.length;showPreview(previewIndex);},4000);
+
+    // === GALLERY SLIDER ===
+    const galleryImgs = [
+      "https://picsum.photos/id/1040/800/400",
+      "https://picsum.photos/id/1041/800/400",
+      "https://picsum.photos/id/1042/800/400"
+    ];
+    const galleryTrack=document.getElementById("galleryTrack");
+    const dotsContainer=document.getElementById("dots");
+    let galleryIndex=0;
+    galleryImgs.forEach((src,i)=>{
+      galleryTrack.innerHTML+=`<div class="gallery-item"><img src="${src}" alt="screenshot"></div>`;
+      dotsContainer.innerHTML+=`<div class="dot ${i===0?"active":""}" data-index="${i}"></div>`;
+    });
+    const dots=document.querySelectorAll(".dot");
+    function showGallery(i){
+      galleryTrack.style.transform=`translateX(-${i*100}%)`;
+      dots.forEach(d=>d.classList.remove("active"));
+      dots[i].classList.add("active");
+    }
+    showGallery(galleryIndex);
+    document.getElementById("prev").onclick=()=>{galleryIndex=(galleryIndex-1+galleryImgs.length)%galleryImgs.length;showGallery(galleryIndex);}
+    document.getElementById("next").onclick=()=>{galleryIndex=(galleryIndex+1)%galleryImgs.length;showGallery(galleryIndex);}
+    dots.forEach(dot=>dot.addEventListener("click",e=>{galleryIndex=parseInt(e.target.dataset.index);showGallery(galleryIndex);}));
+    setInterval(()=>{galleryIndex=(galleryIndex+1)%galleryImgs.length;showGallery(galleryIndex);},3000);
+
+    // === CONTACT FORM ===
+    function sendOrder(e){
+      e.preventDefault();
+      const name=document.getElementById("name").value;
+      const phone=document.getElementById("phone").value;
+      const comment=document.getElementById("comment").value;
+      document.getElementById("status").innerText="✅ Buyurtma qabul qilindi!";
+      console.log("Yangi buyurtma:", {name,phone,comment});
+    }
+  </script>
+</body>
+</html>
